@@ -7,101 +7,160 @@
     android:padding="12dp"
     android:layout_marginBottom="12dp">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <ImageView
-            android:id="@+id/ivChar"
-            android:layout_width="110dp"
-            android:layout_height="110dp"
-            android:scaleType="centerCrop" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:layout_marginStart="12dp">
+            android:gravity="center_horizontal">
 
-            <TextView
-                android:id="@+id/tvName"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:id="@+id/slotTeam1"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/ivTeam1"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:scaleType="centerCrop" />
+                <TextView
+                    android:id="@+id/tvTeam1"
+                    android:layout_width="72dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/white"
+                    android:textSize="11sp" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvTierRole"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:id="@+id/slotTeam3"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/gold"
-                android:textSize="14sp"
-                android:layout_marginTop="4dp" />
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/ivTeam3"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:scaleType="centerCrop" />
+                <TextView
+                    android:id="@+id/tvTeam3"
+                    android:layout_width="72dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/white"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvTraits"
-                android:layout_width="match_parent"
+        <!-- Tengah: gambar karakter -->
+        <ImageView
+            android:id="@+id/ivChar"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:scaleType="centerCrop" />
+
+        <!-- Kolom kanan: anggota tim 2 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <LinearLayout
+                android:id="@+id/slotTeam2"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:layout_marginTop="4dp" />
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/ivTeam2"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:scaleType="centerCrop" />
+                <TextView
+                    android:id="@+id/tvTeam2"
+                    android:layout_width="72dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/white"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/tvName"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvTierRole"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/gold"
+        android:textSize="14sp"
+        android:layout_marginTop="2dp" />
+
+    <TextView
+        android:id="@+id/tvTraits"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginTop="2dp" />
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Relic Rekomendasi"
         android:textColor="@color/gold"
         android:textStyle="bold"
-        android:layout_marginTop="12dp" />
+        android:layout_marginTop="14dp" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="4dp">
-
-        <ImageView
-            android:id="@+id/ivRelic"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:scaleType="centerCrop" />
-
-        <TextView
-            android:id="@+id/tvRelicStats"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:textColor="@color/white"
-            android:textSize="13sp" />
-    </LinearLayout>
+    <ImageView
+        android:id="@+id/ivRelic"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_gravity="center_horizontal"
+        android:scaleType="centerCrop"
+        android:layout_marginTop="6dp" />
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tim Rekomendasi"
-        android:textColor="@color/gold"
-        android:textStyle="bold"
-        android:layout_marginTop="12dp" />
-
-    <LinearLayout
-        android:id="@+id/teamContainer"
+        android:id="@+id/tvRelicStats"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="4dp" />
-
-    <TextView
-        android:id="@+id/tvNoTeam"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Belum ada tim rekomendasi"
+        android:gravity="center"
         android:textColor="@color/white"
         android:textSize="13sp"
-        android:visibility="gone" />
+        android:layout_marginTop="6dp" />
 </LinearLayout>

@@ -119,19 +119,21 @@ public class SearchActivity extends AppCompatActivity {
                             + "Link Rope: " + stats.get("linkRope"));
         }
 
+        // Tim rekomendasi: slot 1 kiri atas, slot 2 kanan atas, slot 3 di bawah slot 1.
+        // Slot hanya tampil kalau anggotanya ada.
         List<String> team = (List<String>) doc.get("team");
-        LinearLayout teamContainer = card.findViewById(R.id.teamContainer);
-        TextView tvNoTeam = card.findViewById(R.id.tvNoTeam);
-        if (team == null || team.isEmpty()) {
-            tvNoTeam.setVisibility(View.VISIBLE);
-        } else {
-            loadTeam(team, teamContainer, inflater);
+        if (team != null && !team.isEmpty()) {
+            loadTeam(team, card);
         }
 
         return card;
     }
 
-    private void loadTeam(List<String> team, LinearLayout container, LayoutInflater inflater) {
+    private void loadTeam(List<String> team, View card) {
+        int[] slotIds = {R.id.slotTeam1, R.id.slotTeam2, R.id.slotTeam3};
+        int[] imageIds = {R.id.ivTeam1, R.id.ivTeam2, R.id.ivTeam3};
+        int[] nameIds = {R.id.tvTeam1, R.id.tvTeam2, R.id.tvTeam3};
+
         FirebaseFirestore.getInstance().collection("characters")
                 .whereIn("name", team).get()
                 .addOnSuccessListener(snap -> {
@@ -139,15 +141,15 @@ public class SearchActivity extends AppCompatActivity {
                     for (DocumentSnapshot d : snap.getDocuments()) {
                         images.put(d.getString("name"), d.getString("imageUrl"));
                     }
-                    for (String member : team) {
-                        View v = inflater.inflate(R.layout.item_team_member, container, false);
-                        ((TextView) v.findViewById(R.id.tvMemberName)).setText(member);
+                    for (int i = 0; i < team.size() && i < slotIds.length; i++) {
+                        String member = team.get(i);
+                        card.findViewById(slotIds[i]).setVisibility(View.VISIBLE);
+                        ((TextView) card.findViewById(nameIds[i])).setText(member);
                         Glide.with(this)
                                 .load(images.get(member))
                                 .placeholder(android.R.drawable.ic_menu_gallery)
                                 .centerCrop()
-                                .into((ImageView) v.findViewById(R.id.ivMember));
-                        container.addView(v);
+                                .into((ImageView) card.findViewById(imageIds[i]));
                     }
                 });
     }
