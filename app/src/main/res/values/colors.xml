@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg_dark">#1A1426</color>
+    <color name="gold">#E6C36A</color>
+    <color name="purple">#7B52C9</color>
+    <color name="surface">#2A2140</color>
+</resources>

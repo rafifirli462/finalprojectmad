@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Finalproject</string>
+    <string-array name="traits">
+        <item>Pilih trait</item>
+        <item>Follow-up ATK</item>
+        <item>DoT</item>
+        <item>Break</item>
+        <item>Debuff</item>
+        <item>Shield</item>
+        <item>Heal</item>
+    </string-array>
+
+    <string-array name="relic_body">
+        <item>HP%</item>
+        <item>ATK%</item>
+        <item>DEF%</item>
+        <item>CRIT Rate</item>
+        <item>CRIT DMG</item>
+        <item>Outgoing Healing Boost</item>
+        <item>Effect Hit Rate</item>
+    </string-array>
+
+    <string-array name="relic_feet">
+        <item>HP%</item>
+        <item>ATK%</item>
+        <item>DEF%</item>
+        <item>SPD</item>
+    </string-array>
+
+    <string-array name="relic_planar_sphere">
+        <item>HP%</item>
+        <item>ATK%</item>
+        <item>DEF%</item>
+        <item>Physical DMG</item>
+        <item>Fire DMG</item>
+        <item>Ice DMG</item>
+        <item>Lightning DMG</item>
+        <item>Wind DMG</item>
+        <item>Quantum DMG</item>
+        <item>Imaginary DMG</item>
+    </string-array>
+
+    <string-array name="relic_link_rope">
+        <item>Break Effect</item>
+        <item>Energy Regeneration Rate</item>
+        <item>HP%</item>
+        <item>ATK%</item>
+        <item>DEF%</item>
+    </string-array>
+</resources>
