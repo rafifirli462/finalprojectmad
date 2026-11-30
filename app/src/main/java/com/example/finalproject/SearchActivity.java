@@ -45,14 +45,14 @@ public class SearchActivity extends AppCompatActivity {
             return;
         }
 
-        tvTitle.setText("Hasil: " + name);
+        tvTitle.setText("Result: " + name);
         search(name.trim().toLowerCase());
     }
 
     private void search(String query) {
         progress.setVisibility(View.VISIBLE);
 
-        // Pencarian awalan: nameLower diawali dengan teks yang diketik
+
         FirebaseFirestore.getInstance().collection("characters")
                 .whereGreaterThanOrEqualTo("nameLower", query)
                 .whereLessThanOrEqualTo("nameLower", query + "\uf8ff")
@@ -119,8 +119,7 @@ public class SearchActivity extends AppCompatActivity {
                             + "Link Rope: " + stats.get("linkRope"));
         }
 
-        // Tim rekomendasi: slot 1 kiri atas, slot 2 kanan atas, slot 3 di bawah slot 1.
-        // Slot hanya tampil kalau anggotanya ada.
+
         List<String> team = (List<String>) doc.get("team");
         if (team != null && !team.isEmpty()) {
             loadTeam(team, card);

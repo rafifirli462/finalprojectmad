@@ -10,7 +10,7 @@
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hasil Pencarian"
+        android:text="search result"
         android:textColor="@color/gold"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -27,7 +27,7 @@
         android:id="@+id/tvEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Karakter tidak ditemukan"
+        android:text="no one's here"
         android:gravity="center"
         android:textColor="@color/white"
         android:padding="24dp"
@@ -48,6 +48,6 @@
         android:id="@+id/btnBack"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Kembali"
+        android:text="back"
         android:layout_marginTop="8dp" />
 </LinearLayout>

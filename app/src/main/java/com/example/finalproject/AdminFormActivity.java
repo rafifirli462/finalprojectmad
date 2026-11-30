@@ -39,14 +39,14 @@ public class AdminFormActivity extends AppCompatActivity {
     private Button btnSave, btnBack;
     private ProgressBar progress;
 
-    // null = mode tambah, terisi = mode edit
+
     private String docId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Hanya admin (sudah login) yang boleh membuka form ini
+
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             Toast.makeText(this, "Login admin dulu", Toast.LENGTH_SHORT).show();
             finish();
@@ -86,7 +86,7 @@ public class AdminFormActivity extends AppCompatActivity {
         setupSpinner(spPlanar, R.array.relic_planar_sphere);
         setupSpinner(spLinkRope, R.array.relic_link_rope);
 
-        // Trait dan tim dinamis: spinner berikutnya muncul setelah yang sebelumnya diisi (maks 3)
+
         chain(spTrait1, spTrait2);
         chain(spTrait2, spTrait3);
         chain(spTeam1, spTeam2);
@@ -109,7 +109,7 @@ public class AdminFormActivity extends AppCompatActivity {
         } else {
             tvFormTitle.setText("Edit Karakter");
             btnSave.setText("Perbarui");
-            etName.setEnabled(false); // nama jadi acuan tim dan pencarian
+            etName.setEnabled(false);
             loadForEdit();
         }
     }
@@ -137,14 +137,14 @@ public class AdminFormActivity extends AppCompatActivity {
         });
     }
 
-    // Pilihan tim diambil dari database; preselect dipakai saat mode edit
+
     private void loadTeamOptions(List<String> preselect) {
         FirebaseFirestore.getInstance().collection("characters").orderBy("name").get()
                 .addOnSuccessListener(snap -> {
                     List<String> names = new ArrayList<>();
-                    names.add("Pilih karakter");
+                    names.add("select character");
                     for (DocumentSnapshot d : snap.getDocuments()) {
-                        if (d.getId().equals(docId)) continue; // tidak bisa memilih diri sendiri
+                        if (d.getId().equals(docId)) continue;
                         names.add(d.getString("name"));
                     }
                     setupTeamSpinner(spTeam1, names);
@@ -160,7 +160,7 @@ public class AdminFormActivity extends AppCompatActivity {
         sp.setAdapter(adapter);
     }
 
-    // ---------- Mode edit ----------
+
 
     private void loadForEdit() {
         progress.setVisibility(View.VISIBLE);
@@ -212,7 +212,7 @@ public class AdminFormActivity extends AppCompatActivity {
             setSpinnerValue(spLinkRope, stats.get("linkRope"));
         }
 
-        // Pilihan tim dimuat dulu, lalu nilai lama dipilihkan
+
         loadTeamOptions((List<String>) doc.get("team"));
     }
 
@@ -235,7 +235,7 @@ public class AdminFormActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- Simpan (tambah atau perbarui) ----------
+
 
     private void saveCharacter() {
         String name = etName.getText().toString().trim();
@@ -279,7 +279,7 @@ public class AdminFormActivity extends AppCompatActivity {
             return;
         }
 
-        // Tim rekomendasi (opsional)
+
         List<String> team = new ArrayList<>();
         addSelected(team, spTeam1);
         addSelected(team, spTeam2);
@@ -338,7 +338,7 @@ public class AdminFormActivity extends AppCompatActivity {
         });
     }
 
-    // Ambil pilihan dari Spinner yang tampil dan bukan placeholder
+
     private void addSelected(List<String> list, Spinner spinner) {
         if (spinner.getVisibility() == View.VISIBLE && spinner.getSelectedItemPosition() > 0) {
             list.add(spinner.getSelectedItem().toString());

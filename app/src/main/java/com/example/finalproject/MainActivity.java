@@ -124,12 +124,12 @@ public class MainActivity extends AppCompatActivity {
                 });
     }
 
-    @SuppressWarnings("unchecked")
+
     private void buildTable(QuerySnapshot snap) {
         tierContainer.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(this);
 
-        // Siapkan 5 baris tier, tiap baris punya 3 kolom (DPS, Amplifier, Sustain)
+
         LinearLayout[][] cols = new LinearLayout[TIERS.length][3];
         for (int i = 0; i < TIERS.length; i++) {
             View row = inflater.inflate(R.layout.item_tier_row, tierContainer, false);
@@ -142,7 +142,7 @@ public class MainActivity extends AppCompatActivity {
             tierContainer.addView(row);
         }
 
-        // Taruh tiap karakter di baris dan kolom yang sesuai
+
         for (DocumentSnapshot doc : snap.getDocuments()) {
             final String docId = doc.getId();
             final String name = doc.getString("name");
@@ -169,14 +169,14 @@ public class MainActivity extends AppCompatActivity {
                     .centerCrop()
                     .into(iv);
 
-            // Ketuk: lihat detail
+
             card.setOnClickListener(v -> {
                 Intent intent = new Intent(MainActivity.this, SearchActivity.class);
                 intent.putExtra("name", name);
                 startActivity(intent);
             });
 
-            // Tekan lama: menu edit/hapus, khusus admin yang sedang login
+
             card.setOnLongClickListener(v -> {
                 if (auth.getCurrentUser() != null) {
                     showAdminMenu(docId, name);
@@ -217,7 +217,7 @@ public class MainActivity extends AppCompatActivity {
     private void deleteCharacter(String docId, String name) {
         db.collection("characters").document(docId).delete()
                 .addOnSuccessListener(unused -> {
-                    // Cabut nama karakter ini dari tim karakter lain
+
                     db.collection("characters").whereArrayContains("team", name).get()
                             .addOnSuccessListener(snap -> {
                                 for (DocumentSnapshot d : snap.getDocuments()) {

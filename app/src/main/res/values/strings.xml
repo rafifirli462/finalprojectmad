@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Finalproject</string>
     <string-array name="traits">
-        <item>Pilih trait</item>
+        <item>select trait</item>
         <item>Follow-up ATK</item>
         <item>DoT</item>
         <item>Break</item>

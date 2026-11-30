@@ -69,7 +69,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Tengah: gambar karakter -->
+
         <ImageView
             android:id="@+id/ivChar"
             android:layout_width="120dp"
@@ -142,7 +142,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Relic Rekomendasi"
+        android:text="Relic recomendation"
         android:textColor="@color/gold"
         android:textStyle="bold"
         android:layout_marginTop="14dp" />

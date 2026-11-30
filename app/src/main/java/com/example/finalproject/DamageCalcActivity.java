@@ -20,21 +20,21 @@ import java.util.Locale;
 
 public class DamageCalcActivity extends AppCompatActivity {
 
-        // Urutan kolom (indeks dipakai saat menghitung)
+
         private static final String[] LABELS = {
-                "Level penyerang",              // 0
-                "Scaling Stat (mis. ATK)",      // 1
-                "Skill Multiplier (%)",         // 2
-                "Extra DMG",                    // 3
-                "DMG Bonus (%)",                // 4
-                "CRIT DMG (%)",                 // 5
-                "Enemy DEF",                    // 6
-                "DEF Reduction (%)",            // 7
-                "DEF Ignore (%)",               // 8
-                "Enemy RES (%)",                // 9
-                "RES PEN (%)",                  // 10
-                "Vulnerability (%)",            // 11
-                "DMG Mitigation (%)"            // 12
+                "Level penyerang",
+                "Scaling Stat (mis. ATK)",
+                "Skill Multiplier (%)",
+                "Extra DMG",
+                "DMG Bonus (%)",
+                "CRIT DMG (%)",
+                "Enemy DEF",
+                "DEF Reduction (%)",
+                "DEF Ignore (%)",
+                "Enemy RES (%)",
+                "RES PEN (%)",
+                "Vulnerability (%)",
+                "DMG Mitigation (%)"
         };
 
         private TextInputEditText[] fields = new TextInputEditText[LABELS.length];
@@ -85,7 +85,7 @@ public class DamageCalcActivity extends AppCompatActivity {
                 }
         }
 
-        // Ambil angka dari kolom; kosong atau tidak valid dianggap 0
+
         private double value(int index) {
                 String s = fields[index].getText().toString().trim().replace(',', '.');
                 if (s.isEmpty() || s.equals("-") || s.equals(".")) return 0;
@@ -97,7 +97,7 @@ public class DamageCalcActivity extends AppCompatActivity {
         }
 
         private void calculate() {
-                // Dua kolom ini wajib diisi
+
                 if (fields[1].getText().toString().trim().isEmpty()) {
                         fields[1].setError("Wajib diisi");
                         return;
@@ -121,7 +121,7 @@ public class DamageCalcActivity extends AppCompatActivity {
                 double vulnerability = value(11) / 100.0;
                 double mitigation = value(12) / 100.0;
 
-                // Bagian-bagian rumus
+
                 double baseDmg = scaling * skillMult + extra;
                 double bonusMult = 1 + dmgBonus;
                 double critMult = cbCrit.isChecked() ? 1 + critDmg : 1;

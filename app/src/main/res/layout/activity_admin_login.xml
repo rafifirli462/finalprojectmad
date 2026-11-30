@@ -64,6 +64,6 @@
         android:id="@+id/btnBack"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Kembali"
+        android:text="back"
         style="@style/Widget.Material3.Button.TextButton" />
 </LinearLayout>
