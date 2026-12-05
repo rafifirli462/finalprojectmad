@@ -1,13 +1,17 @@
 package com.example.finalproject;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,7 +26,7 @@ public class DamageCalcActivity extends AppCompatActivity {
 
 
         private static final String[] LABELS = {
-                "Level penyerang",
+                "attacker level",
                 "Scaling Stat (mis. ATK)",
                 "Skill Multiplier (%)",
                 "Extra DMG",
@@ -40,6 +44,7 @@ public class DamageCalcActivity extends AppCompatActivity {
         private TextInputEditText[] fields = new TextInputEditText[LABELS.length];
         private CheckBox cbCrit, cbBroken;
         private TextView tvResult;
+        private ScrollView scrollRoot;
 
         @Override
         protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +52,7 @@ public class DamageCalcActivity extends AppCompatActivity {
                 setContentView(R.layout.activity_damage_calc);
 
                 LinearLayout container = findViewById(R.id.inputContainer);
+                scrollRoot = findViewById(R.id.scrollRoot);
                 cbCrit = findViewById(R.id.cbCrit);
                 cbBroken = findViewById(R.id.cbBroken);
                 tvResult = findViewById(R.id.tvResult);
@@ -77,6 +83,23 @@ public class DamageCalcActivity extends AppCompatActivity {
                                 | InputType.TYPE_NUMBER_FLAG_DECIMAL
                                 | InputType.TYPE_NUMBER_FLAG_SIGNED);
                         et.setTextColor(Color.WHITE);
+
+                        boolean isLast = (i == LABELS.length - 1);
+                        if (isLast) {
+                                // Enter di kolom terakhir langsung menghitung
+                                et.setImeOptions(EditorInfo.IME_ACTION_DONE);
+                                et.setOnEditorActionListener((v, actionId, event) -> {
+                                        if (actionId == EditorInfo.IME_ACTION_DONE) {
+                                                calculate();
+                                                return true;
+                                        }
+                                        return false;
+                                });
+                        } else {
+                                // Enter di kolom lain pindah ke kolom berikutnya
+                                et.setImeOptions(EditorInfo.IME_ACTION_NEXT);
+                        }
+
                         til.addView(et, new LinearLayout.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -85,7 +108,7 @@ public class DamageCalcActivity extends AppCompatActivity {
                 }
         }
 
-
+        // Ambil angka dari kolom; kosong atau tidak valid dianggap 0
         private double value(int index) {
                 String s = fields[index].getText().toString().trim().replace(',', '.');
                 if (s.isEmpty() || s.equals("-") || s.equals(".")) return 0;
@@ -96,14 +119,30 @@ public class DamageCalcActivity extends AppCompatActivity {
                 }
         }
 
-        private void calculate() {
+        private void hideKeyboard() {
+                View focus = getCurrentFocus();
+                if (focus != null) {
+                        InputMethodManager imm =
+                                (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                        if (imm != null) {
+                                imm.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+                        }
+                        focus.clearFocus();
+                }
+        }
 
+        private void calculate() {
+                // Dua kolom ini wajib diisi
                 if (fields[1].getText().toString().trim().isEmpty()) {
                         fields[1].setError("Wajib diisi");
+                        fields[1].requestFocus();
+                        Toast.makeText(this, "Isi Scaling Stat dulu", Toast.LENGTH_SHORT).show();
                         return;
                 }
                 if (fields[2].getText().toString().trim().isEmpty()) {
                         fields[2].setError("Wajib diisi");
+                        fields[2].requestFocus();
+                        Toast.makeText(this, "Isi Skill Multiplier dulu", Toast.LENGTH_SHORT).show();
                         return;
                 }
 
@@ -121,7 +160,7 @@ public class DamageCalcActivity extends AppCompatActivity {
                 double vulnerability = value(11) / 100.0;
                 double mitigation = value(12) / 100.0;
 
-
+                // Bagian-bagian rumus
                 double baseDmg = scaling * skillMult + extra;
                 double bonusMult = 1 + dmgBonus;
                 double critMult = cbCrit.isChecked() ? 1 + critDmg : 1;
@@ -159,6 +198,9 @@ public class DamageCalcActivity extends AppCompatActivity {
 
                 tvResult.setText(result);
                 tvResult.setVisibility(View.VISIBLE);
+
+                hideKeyboard();
+                scrollRoot.post(() -> scrollRoot.smoothScrollTo(0, tvResult.getTop()));
         }
 
         private void reset() {
